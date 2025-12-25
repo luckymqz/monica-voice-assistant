@@ -60,7 +60,3 @@ python app/main_application.py
 - `servers/start_servers.sh`: one-shot launcher for local STT/TTS/LLM/YOLO services.
 - `servers/openai_proxy/server_openai_proxy.py`: forwarder to real OpenAI (Chat, Whisper, TTS).
 - `requirements.txt`: pinned versions for CV, audio, and model stacks.
-
-## Sharing notes
-- GitHub: pair the quickstart + system design graphic with a short demo gif of the camera overlay.
-- LinkedIn: “OpenAI-compatible, presence-aware voice assistant with plug-in backends (cloud or fully local). Point it at OpenAI, vLLM, Groq, or Ollama.” Invite others to swap in their own endpoints.
