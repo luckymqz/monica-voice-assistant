@@ -1,0 +1,85 @@
+# ===============================================
+# VoiceAssistant Dependencies (full, conflict-free)
+# ===============================================
+#
+# Installation:
+# pip install -r requirements.txt
+#
+# Docker image: pytorch/pytorch:2.7.1-cuda12.8-cudnn9-runtime
+# Python version: 3.11
+# ===============================================
+
+# --------------------------------------------------
+# Core deep learning stack (included in Docker image)
+# --------------------------------------------------
+# Image already includes: torch 2.7.1, torchvision 0.22.1, torchaudio 2.7.1
+# torch>=2.7.1
+# torchvision>=0.22.1
+# torchaudio>=2.7.1
+
+# --------------------------------------------------
+# Computer Vision
+# --------------------------------------------------
+opencv-python>=4.8.0,<4.11.0
+ultralytics>=8.0.200,<8.4.0      # YOLOv8 person detection
+
+# --------------------------------------------------
+# Speech-to-Text (STT) - Whisper
+# --------------------------------------------------
+faster-whisper>=1.0.0,<1.2.0    # Faster Whisper inference
+ctranslate2>=4.0.0,<4.6.0       # faster-whisper dependency
+
+# --------------------------------------------------
+# Text-to-Speech (TTS) - Coqui TTS
+# --------------------------------------------------
+TTS>=0.22.0,<0.24.0             # Coqui TTS (XTTS v2)
+
+# --------------------------------------------------
+# Audio processing
+# --------------------------------------------------
+sounddevice>=0.4.6,<0.6.0       # Audio recording/playback
+soundfile>=0.12.1,<0.13.0       # Audio file I/O
+librosa>=0.10.1,<0.11.0         # Audio analysis (TTS dependency)
+audioread>=3.0.0,<3.1.0         # Audio decoding
+
+# --------------------------------------------------
+# LLM client
+# --------------------------------------------------
+openai>=1.0.0,<2.0.0            # OpenAI API client (vLLM compatible)
+accelerate>=0.26.0,<0.32.0     # transformers device_map support
+
+# --------------------------------------------------
+# Data processing
+# --------------------------------------------------
+numpy>=1.24.0,<2.0.0            # Numeric computing (kept <2.0 for compatibility)
+scipy>=1.11.0,<1.15.0           # Scientific computing
+
+# --------------------------------------------------
+# HTTP requests
+# --------------------------------------------------
+requests>=2.31.0,<2.33.0        # HTTP client
+aiohttp>=3.9.0,<3.12.0          # Async HTTP
+
+# --------------------------------------------------
+# Utility libraries
+# --------------------------------------------------
+tqdm>=4.66.0,<4.68.0            # Progress bars
+pyyaml>=6.0,<6.1                # YAML parsing
+packaging>=23.0,<25.0           # Version parsing
+
+# --------------------------------------------------
+# TTS-specific dependencies (keep versions compatible)
+# Note: TTS 0.22 requires specific versions of transformers and huggingface-hub
+# --------------------------------------------------
+transformers>=4.33.0,<4.40.0    # TTS-compatible version (4.40+ removed BeamSearchScorer)
+tokenizers>=0.14.0,<0.20.0      # Tokenizers
+huggingface-hub>=0.34.0,<1.0    # Required by TTS
+
+# --------------------------------------------------
+# Other dependencies
+# --------------------------------------------------
+pillow>=10.0.0,<11.0.0          # Image processing
+regex>=2023.0,<2025.0           # Enhanced regex
+filelock>=3.12.0,<3.17.0        # File locking
+fsspec>=2023.9.0,<2025.0        # Filesystem abstraction
+safetensors>=0.4.0,<0.5.0       # Safe tensor format
